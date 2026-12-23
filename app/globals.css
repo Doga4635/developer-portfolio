@@ -1,0 +1,102 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+
+:root {
+  color-scheme: dark;
+  --background: #101C22;
+  --surface: #1A2B34;
+  --accent: #A7F1CE;
+  --foreground: #F1F5F9;
+  --muted: #A9BBC2;
+  --border: #30434B;
+  --header: 4.5rem;
+  --unit: 0.5rem;
+  --gutter: calc(2 * var(--unit));
+  --duration: 180ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #F7FAF9;
+  --surface: #FFFFFF;
+  --accent: #176B55;
+  --foreground: #101C22;
+  --muted: #52656C;
+  --border: #DCE6E2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --radius-control: var(--unit);
+  --radius-panel: calc(2 * var(--unit));
+  --shadow-panel: 0 6px 20px rgb(0 0 0 / 0.055);
+}
+
+@layer base {
+  *, ::before, ::after { border-color: var(--border); }
+  html { scroll-padding-top: calc(var(--header) + 1rem); }
+  body {
+    @apply bg-background font-sans text-foreground;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { min-height: calc(100svh - var(--header) - 7rem); }
+  h1, h2, h3 { text-wrap: balance; font-weight: 650; }
+  h1 { font-size: clamp(2.75rem, 6vw, 5.25rem); line-height: 1.06; letter-spacing: -0.065em; }
+  h2 { font-size: clamp(1.875rem, 3vw, 2.75rem); line-height: 1.15; letter-spacing: -0.045em; }
+  h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.035em; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  [tabindex="-1"]:focus { outline: none; }
+  ::selection { background: var(--accent); color: var(--background); }
+  summary::-webkit-details-marker { display: none; }
+  a, button, summary {
+    cursor: pointer;
+    transition: background-color var(--duration), color var(--duration), border-color var(--duration);
+  }
+  @media (min-width: 48rem) {
+    :root { --gutter: calc(3 * var(--unit)); --header: 5rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .container-width { width: min(1200px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+  .skip-link { @apply fixed top-4 left-4 z-20 rounded-control bg-accent px-4 py-2 text-background; }
+  .skip-link:not(:focus) { @apply sr-only; }
+  .label { @apply font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent; }
+  .navigation a {
+    @apply relative flex min-h-12 items-center rounded-control px-4 text-sm font-medium text-muted lg:px-1;
+  }
+  .navigation a:hover, .navigation a[aria-current], .external:hover { color: var(--accent); }
+  .navigation a[aria-current]::after {
+    content: "";
+    @apply absolute left-0 h-5 w-0.5 rounded-full bg-accent lg:inset-x-1 lg:bottom-0 lg:h-0.5 lg:w-auto;
+  }
+  .external { @apply inline-flex min-h-11 items-center gap-1 text-sm font-medium; }
+  .external:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .control { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control border px-5 text-sm font-semibold; }
+  .primary { @apply border-transparent bg-accent text-background; }
+  .secondary { @apply border-muted text-foreground; }
+  .icon { @apply size-11 shrink-0 p-0; }
+  .control:enabled:hover, a.control:hover, summary.control:hover { @apply border-accent bg-accent/10 text-accent; }
+  .primary:enabled:hover { background: color-mix(in srgb, var(--accent) 88%, var(--foreground)); color: var(--background); }
+  .control:active, .external:active, .navigation a:active { opacity: 0.78; }
+  .control:disabled { cursor: not-allowed; opacity: 0.55; }
+  .badge { @apply inline-flex items-center gap-2 rounded-control border bg-background px-3 py-1.5 font-mono text-xs font-medium; }
+  :root:not([data-theme="light"]) .show-light, [data-theme="light"] .show-dark { display: none; }
+}
+
+html:has(dialog[open]) { overflow: hidden; }

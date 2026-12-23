@@ -1,0 +1,23 @@
+# Asset manifest
+20 original WebP images included. Use these paths (public paths omit `public/` in URLs). Private files must never be served or committed. Review all screenshots for personal data and permissions. Original CV contains contact information; create a reviewed public/resume.pdf without phone before enabling download. Do not publish original CV. SmartLead dashboard and ApartCom profile require anonymization or confirmation of synthetic data.
+- `public/images/projects/quorumlock/event-pools.webp`
+- `public/images/projects/quorumlock/reservations.webp`
+- `public/images/projects/movie-lottery/logo.webp`
+- `public/images/projects/quorumlock/logo.webp`
+- `public/images/projects/smartlead-ai/logo.webp`
+- `public/images/profile/portrait.webp`
+- `public/images/projects/movie-lottery/dashboard.webp`
+- `private-assets/smartlead-dashboard.webp`
+- `private-assets/apartcom-profile.webp`
+- `public/images/projects/apartcom/registration.webp`
+- `public/images/projects/movie-lottery/add-movie.webp`
+- `public/images/projects/apartcom/dashboard.webp`
+- `public/images/projects/shoplist/catalog.webp`
+- `public/images/projects/smartlead-ai/chatbot.webp`
+- `public/images/projects/apartcom/welcome.webp`
+- `public/images/projects/smartlead-ai/lead-form.webp`
+- `public/images/projects/apartcom/logo.webp`
+- `public/images/projects/shoplist/management.webp`
+- `public/images/projects/shoplist/add-product.webp`
+- `public/images/projects/shoplist/logo.webp`
+- `private-assets/original-cv.pdf`
