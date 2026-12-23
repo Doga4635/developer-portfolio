@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Header, Footer } from "@/components/layout/chrome";
+import { productionOrigin, shouldIndex, siteName } from "@/lib/seo";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Doğa Ünal | Software Developer",
-  robots: { index: false, follow: false },
+  title: siteName,
+  metadataBase: productionOrigin,
+  robots: { index: shouldIndex, follow: shouldIndex },
 };
 
 // Set only the root attribute before paint. Both icon states share the same markup.

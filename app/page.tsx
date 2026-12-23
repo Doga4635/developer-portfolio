@@ -3,8 +3,13 @@ import { Skills } from "@/components/sections/skills";
 import { FeaturedProjects } from "@/components/projects/cards";
 import { Education, Experience } from "@/components/sections/background";
 import { bio } from "@/data/profile";
+import { pageMetadata, siteName } from "@/lib/seo";
 
-export const metadata = { description: bio.title + ". " + bio.introduction };
+export const metadata = pageMetadata(
+  "/",
+  siteName,
+  bio.title + ". " + bio.introduction,
+);
 
 export default function HomePage() {
   return (

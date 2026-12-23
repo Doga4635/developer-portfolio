@@ -10,6 +10,7 @@ import { Architecture } from "@/components/projects/architecture";
 import { GalleryImage } from "@/components/projects/gallery";
 import { projects, imagePath } from "@/data/projects";
 import { profile } from "@/data/profile";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -24,10 +25,11 @@ async function getProject({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const project = await getProject(props);
-  return {
-    title: `${project.name} — ${project.subtitle} | ${profile.name}`,
-    description: project.summary,
-  };
+  return pageMetadata(
+    `/projects/${project.slug}`,
+    `${project.name} — ${project.subtitle} | ${profile.name}`,
+    project.summary,
+  );
 }
 
 export default async function ProjectPage(props: Props) {
